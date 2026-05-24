@@ -1,0 +1,437 @@
+/* ============================================
+   NINOEDU — Página de Jogos APAE
+   style.css
+   ============================================ */
+
+/* ---------- GOOGLE FONTS ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+
+/* ---------- TOKENS ---------- */
+:root {
+  --font: 'Nunito', sans-serif;
+
+  /* Cores */
+  --bg-start:   #0d0a1e;
+  --bg-mid:     #1a1040;
+  --bg-end:     #0d1b3e;
+  --accent:     #ffd700;
+  --accent-2:   #ff7b2c;
+  --accent-glow:rgba(255, 215, 0, 0.55);
+  --panel-bg:   rgba(255,255,255,0.04);
+  --header-bg:  rgba(10, 6, 30, 0.92);
+
+  /* Layout */
+  --header-h:   76px;
+  --panel-w:    230px;
+  --card-w:     340px;
+  --card-h:     255px;
+  --card-radius:20px;
+
+  /* Transitions */
+  --t-card:     0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  --t-panel:    0.4s ease;
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+body {
+  font-family: var(--font);
+  background: radial-gradient(ellipse at 30% 20%, #2d1b69 0%, var(--bg-mid) 40%, var(--bg-end) 100%);
+  color: #fff;
+  display: grid;
+  grid-template-rows: var(--header-h) 1fr;
+  grid-template-columns: var(--panel-w) 1fr var(--panel-w);
+  /* Orbs decorativos */
+  position: relative;
+}
+
+/* Orbs de fundo */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 500px; height: 500px;
+  background: rgba(120, 60, 220, 0.25);
+  top: -100px; left: -100px;
+}
+body::after {
+  width: 400px; height: 400px;
+  background: rgba(30, 80, 200, 0.2);
+  bottom: -80px; right: -80px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+#site-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: var(--header-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  z-index: 100;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.header-center {
+  text-align: center;
+}
+
+.site-title {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, var(--accent) 60%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.site-subtitle {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+
+.logo-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+  transition: background 0.2s;
+}
+.logo-badge:hover { background: rgba(255,255,255,0.1); }
+.logo-badge .logo-icon { font-size: 1.4rem; }
+.logo-badge .logo-text {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #fff;
+}
+
+/* ============================================
+   MAIN LAYOUT
+   ============================================ */
+#main-layout {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: var(--panel-w) 1fr var(--panel-w);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ============================================
+   SIDE PANELS
+   ============================================ */
+.side-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.panel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: opacity var(--t-panel);
+  display: block;
+}
+
+.panel-image.fading {
+  opacity: 0;
+}
+
+/* Gradiente que integra os painéis ao centro */
+.side-panel--left .panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(13,10,30,0.3) 0%,
+    rgba(13,10,30,0.85) 100%
+  );
+}
+
+.side-panel--right .panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(13,10,30,0.3) 0%,
+    rgba(13,10,30,0.85) 100%
+  );
+}
+
+/* Gradiente top/bottom nos painéis */
+.side-panel::before, .side-panel::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+.side-panel::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg-start) 0%, transparent 100%);
+}
+.side-panel::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--bg-start) 0%, transparent 100%);
+}
+
+/* ============================================
+   CAROUSEL CONTAINER
+   ============================================ */
+.carousel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.carousel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================
+   GAME CARDS
+   ============================================ */
+.game-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transform-origin: center center;
+  transition:
+    transform var(--t-card),
+    opacity var(--t-card),
+    box-shadow var(--t-card);
+  will-change: transform, opacity;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+/* Color tint overlay */
+.game-card .card-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  mix-blend-mode: color;
+  transition: opacity 0.4s;
+}
+
+/* Bottom gradient + title */
+.game-card .card-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 28px 20px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+  transform: translateY(4px);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.card-info h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  line-height: 1.2;
+}
+
+.card-info .card-play-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+/* ACTIVE state */
+.game-card.active {
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,0.9),
+    0 0 40px var(--accent-glow),
+    0 0 80px rgba(255,215,0,0.25),
+    0 20px 60px rgba(0,0,0,0.6);
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+.game-card.active .card-info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.game-card.active img {
+  transform: scale(1.03);
+}
+
+.game-card.active .card-tint {
+  opacity: 0;
+}
+
+/* Hover on non-active */
+.game-card:not(.active):hover {
+  filter: brightness(1.15);
+}
+
+/* Click ripple */
+.game-card:active {
+  transform-origin: center;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow:
+    0 0 0 3px rgba(255,255,255,0.9),
+    0 0 40px var(--accent-glow),
+    0 0 80px rgba(255,215,0,0.25),
+    0 20px 60px rgba(0,0,0,0.6); }
+  50% { box-shadow:
+    0 0 0 3px rgba(255,255,255,1),
+    0 0 60px rgba(255,215,0,0.75),
+    0 0 120px rgba(255,215,0,0.35),
+    0 20px 60px rgba(0,0,0,0.6); }
+}
+
+/* ============================================
+   NAV BUTTONS
+   ============================================ */
+.nav-btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.nav-btn--up  { top: 10px; animation: bounceUp 2s ease-in-out infinite; }
+.nav-btn--down { bottom: 10px; animation: bounceDown 2s ease-in-out infinite; }
+
+.nav-btn:hover {
+  background: rgba(255,215,0,0.2);
+  border-color: var(--accent);
+  animation: none;
+}
+.nav-btn:active { transform: translateX(-50%) scale(0.92); }
+
+.nav-arrow { display: block; line-height: 1; }
+
+@keyframes bounceUp {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-5px); }
+}
+@keyframes bounceDown {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(5px); }
+}
+
+/* ============================================
+   SCROLL HINT
+   ============================================ */
+.scroll-hint {
+  position: absolute;
+  bottom: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  pointer-events: none;
+  animation: fadeInOut 3s ease-in-out forwards;
+  z-index: 20;
+}
+
+.scroll-hint-icon {
+  font-size: 1.2rem;
+  animation: bounceUD 1s ease-in-out infinite;
+}
+
+@keyframes bounceUD {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+@keyframes fadeInOut {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ============================================
+   RESPONSIVE — hide panels on small screens
+   ============================================ */
+@media (max-width: 768px) {
+  :root { --panel-w: 0px; --card-w: 280px; --card-h: 210px; }
+  .side-panel { display: none; }
+  #main-layout {
+    grid-template-columns: 1fr;
+  }
+}

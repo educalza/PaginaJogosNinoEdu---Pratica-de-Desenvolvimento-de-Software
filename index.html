@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ninoedu — Jogos Infantis | APAE</title>
+  <meta name="description" content="Página de jogos educativos infantis da APAE — Ninoedu. Divirta-se aprendendo!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header id="site-header">
+    <div class="header-logo header-logo--apae">
+      <div class="logo-badge logo-badge--apae">
+        <span class="logo-icon">🤝</span>
+        <span class="logo-text">APAE</span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <h1 class="site-title">Ninoedu</h1>
+      <p class="site-subtitle">Jogos Infantis</p>
+    </div>
+
+    <div class="header-logo header-logo--ninoedu">
+      <div class="logo-badge logo-badge--ninoedu">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">Ninoedu</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main id="main-layout">
+
+    <!-- LEFT PANEL -->
+    <aside class="side-panel side-panel--left" id="panelLeft" aria-hidden="true">
+      <div class="panel-inner">
+        <img class="panel-image" id="panelLeftImg" src="assets/panels/panel-left.png" alt="Personagem do jogo" draggable="false" />
+        <div class="panel-overlay"></div>
+      </div>
+    </aside>
+
+    <!-- CAROUSEL -->
+    <section class="carousel-container" id="carouselContainer" aria-label="Selecione um jogo">
+      <button class="nav-btn nav-btn--up" id="navUp" aria-label="Jogo anterior">
+        <span class="nav-arrow">▲</span>
+      </button>
+
+      <div class="carousel-track" id="carouselTrack" role="list">
+        <!-- Cards gerados pelo JavaScript -->
+      </div>
+
+      <button class="nav-btn nav-btn--down" id="navDown" aria-label="Próximo jogo">
+        <span class="nav-arrow">▼</span>
+      </button>
+
+      <!-- Hint de scroll -->
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <span>Role para explorar</span>
+        <span class="scroll-hint-icon">↕</span>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <aside class="side-panel side-panel--right" id="panelRight" aria-hidden="true">
+      <div class="panel-inner">
+        <img class="panel-image" id="panelRightImg" src="assets/panels/panel-right.png" alt="Cenário do jogo" draggable="false" />
+        <div class="panel-overlay"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
